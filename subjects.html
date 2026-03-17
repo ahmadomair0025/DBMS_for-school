@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>مضامین | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/subjects.css" />
+    <link rel="stylesheet" href="css/students.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li class="active">
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-flask"></i>
+            <h1>د مضامینو مدیریت</h1>
+          </div>
+          <button class="btn-primary" onclick="openAddSubjectModal()">
+            <i class="fas fa-plus"></i>
+            نوی مضمون
+          </button>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د مضمون نوم یا استاد له مخې لټون..."
+              onkeyup="searchSubjects()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <select id="gradeFilter" onchange="filterSubjects()">
+              <option value="">ټول ټولګي</option>
+              <option value="۱">لومړی</option>
+              <option value="۲">دوهم</option>
+              <option value="۳">دریم</option>
+              <option value="۴">څلورم</option>
+              <option value="۵">پنځم</option>
+              <option value="۶">شپږم</option>
+              <option value="۷">اووم</option>
+              <option value="۸">اتم</option>
+              <option value="۹">نهم</option>
+              <option value="۱۰">لسم</option>
+              <option value="۱۱">یوولسم</option>
+              <option value="۱۲">دوولسم</option>
+              <option value="ټول">ټول ټولګي</option>
+            </select>
+
+            <select id="categoryFilter" onchange="filterSubjects()">
+              <option value="">ټولې کټګورۍ</option>
+              <option value="علمي">علمي</option>
+              <option value="ادبي">ادبي</option>
+              <option value="اسلامي">اسلامي</option>
+              <option value="ژبې">ژبې</option>
+              <option value="فني">فني</option>
+            </select>
+
+            <button class="btn-secondary" onclick="printReport()">
+              <i class="fas fa-print"></i>
+              چاپ راپور
+            </button>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i>
+              بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د مضامینو احصایې -->
+        <div class="subjects-stats">
+          <div class="stat-item">
+            <span class="stat-label">ټول مضامین</span>
+            <span class="stat-value" id="totalSubjects">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ټول کتابونه</span>
+            <span class="stat-value" id="totalBooks">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ټول استادان</span>
+            <span class="stat-value" id="totalTeachers">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">علمي</span>
+            <span class="stat-value" id="scientificCount">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ادبي</span>
+            <span class="stat-value" id="literaryCount">۰</span>
+          </div>
+        </div>
+
+        <!-- د مضامینو گرډ -->
+        <div class="subjects-grid" id="subjectsGrid">
+          <!-- دلته به د مضامینو کارډونه د JavaScript لخوا ډک شي -->
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د نوي مضمون د اضافه کولو مودال -->
+    <div id="subjectModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-plus-circle"></i> ثبت نوی مضمون</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+
+        <form id="subjectForm" onsubmit="saveSubject(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>د مضمون نوم <span class="required">*</span></label>
+              <input
+                type="text"
+                id="subjectName"
+                required
+                placeholder="لکه: ریاضی"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>کټګوري <span class="required">*</span></label>
+              <select id="category" required>
+                <option value="">انتخاب کړئ</option>
+                <option value="علمي">علمي</option>
+                <option value="ادبي">ادبي</option>
+                <option value="اسلامي">اسلامي</option>
+                <option value="ژبې">ژبې</option>
+                <option value="فني">فني</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>ټولګي</label>
+              <select id="grades" multiple size="3">
+                <option value="۱">لومړی</option>
+                <option value="۲">دوهم</option>
+                <option value="۳">دریم</option>
+                <option value="۴">څلورم</option>
+                <option value="۵">پنځم</option>
+                <option value="۶">شپږم</option>
+                <option value="۷">اووم</option>
+                <option value="۸">اتم</option>
+                <option value="۹">نهم</option>
+                <option value="۱۰">لسم</option>
+                <option value="۱۱">یوولسم</option>
+                <option value="۱۲">دوولسم</option>
+              </select>
+              <small>د Ctrl کیلي وکاروئ (په وینډوز کې)</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>د کتابونو شمېر</label>
+              <input type="number" id="bookCount" value="۱" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label>د استادانو شمېر</label>
+              <input type="number" id="teacherCount" value="۱" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label>د اونۍ ساعتونه</label>
+              <input type="number" id="weeklyHours" value="۴" min="0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>رنګ</label>
+              <input type="color" id="color" value="#4facfe" />
+            </div>
+
+            <div class="form-group">
+              <label>آیکون</label>
+              <select id="icon">
+                <option value="fas fa-calculator">ریاضی</option>
+                <option value="fas fa-flask">فزیک/کیمیا</option>
+                <option value="fas fa-dna">بیولوژی</option>
+                <option value="fas fa-book">ادبیات</option>
+                <option value="fas fa-globe">جغرافیه</option>
+                <option value="fas fa-history">تاریخ</option>
+                <option value="fas fa-language">ژبه</option>
+                <option value="fas fa-quran">اسلامیات</option>
+                <option value="fas fa-laptop-code">کمپیوټر</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>حالت</label>
+              <select id="status">
+                <option value="فعال">فعال</option>
+                <option value="غیر فعال">غیر فعال</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>توضیحات</label>
+              <textarea
+                id="description"
+                rows="3"
+                placeholder="د مضمون په اړه لنډ معلومات..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal()">
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبت مضمون</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د مضمون بشپړ معلوماتو مودال -->
+    <div id="subjectDetailsModal" class="details-modal" style="display: none">
+      <!-- دلته به د مضمون بشپړ معلومات ښکاره شي -->
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/subjects.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

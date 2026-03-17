@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>تدریسی پلان | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/lesson-plans.css" />
+    <link rel="stylesheet" href="css/students.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li class="active">
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-chalkboard"></i>
+            <h1>د تدریسی پلان مدیریت</h1>
+          </div>
+          <button class="btn-primary" onclick="openAddPlanModal()">
+            <i class="fas fa-plus"></i>
+            نوی پلان
+          </button>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د کال، میاشت، ټولګي یا استاد له مخې لټون..."
+              onkeyup="searchPlans()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <select id="classFilter" onchange="filterPlans()">
+              <option value="">ټول ټولګي</option>
+              <option value="۱">لومړی</option>
+              <option value="۲">دوهم</option>
+              <option value="۳">دریم</option>
+              <option value="۴">څلورم</option>
+              <option value="۵">پنځم</option>
+              <option value="۶">شپږم</option>
+              <option value="۷">اووم</option>
+              <option value="۸">اتم</option>
+              <option value="۹">نهم</option>
+              <option value="۱۰">لسم</option>
+              <option value="۱۱">یوولسم</option>
+              <option value="۱۲">دوولسم</option>
+            </select>
+
+            <select id="subjectFilter" onchange="filterPlans()">
+              <option value="">ټول مضامین</option>
+              <option value="ریاضی">ریاضی</option>
+              <option value="فزیک">فزیک</option>
+              <option value="کیمیا">کیمیا</option>
+              <option value="بیولوژی">بیولوژی</option>
+              <option value="پښتو">پښتو</option>
+              <option value="دری">دری</option>
+              <option value="انګلیسي">انګلیسي</option>
+              <option value="تاریخ">تاریخ</option>
+              <option value="جغرافیه">جغرافیه</option>
+              <option value="اسلامیات">اسلامیات</option>
+            </select>
+
+            <select id="yearFilter" onchange="filterPlans()">
+              <option value="">ټول کاله</option>
+              <option value="۱۴۰۳">۱۴۰۳</option>
+              <option value="۱۴۰۲">۱۴۰۲</option>
+              <option value="۱۴۰۱">۱۴۰۱</option>
+              <option value="۱۴۰۰">۱۴۰۰</option>
+            </select>
+
+            <select id="monthFilter" onchange="filterPlans()">
+              <option value="">ټولې میاشتې</option>
+              <option value="وری">وری</option>
+              <option value="غويی">غويی</option>
+              <option value="غبرګولی">غبرګولی</option>
+              <option value="چنګاښ">چنګاښ</option>
+              <option value="زمري">زمري</option>
+              <option value="وږی">وږی</option>
+              <option value="تله">تله</option>
+              <option value="لړم">لړم</option>
+              <option value="لیندۍ">لیندۍ</option>
+              <option value="مرغومی">مرغومی</option>
+              <option value="سلواغه">سلواغه</option>
+              <option value="کب">کب</option>
+            </select>
+
+            <button class="btn-secondary" onclick="printReport()">
+              <i class="fas fa-print"></i>
+              چاپ راپور
+            </button>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i>
+              بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د تدریسی پلانونو احصایې -->
+        <div class="plans-stats">
+          <div class="stat-item">
+            <span class="stat-label">ټول پلانونه</span>
+            <span class="stat-value" id="totalPlans">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">فعال پلانونه</span>
+            <span class="stat-value" id="activePlans">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">تکمیل شوي</span>
+            <span class="stat-value" id="completedPlans">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ټول تدریس شوي صفحې</span>
+            <span class="stat-value" id="totalTaughtPages">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">پاتې صفحې</span>
+            <span class="stat-value" id="remainingPages">۰</span>
+          </div>
+        </div>
+
+        <!-- د تدریسی پلانونو گرډ -->
+        <div class="plans-grid" id="plansGrid">
+          <!-- دلته به د تدریسی پلانونو کارډونه د JavaScript لخوا ډک شي -->
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination" id="plansPagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د نوي تدریسی پلان د اضافه کولو مودال -->
+    <div id="planModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-plus-circle"></i> ثبت نوی تدریسی پلان</h2>
+          <button class="close-btn" onclick="closeModal('planModal')">
+            &times;
+          </button>
+        </div>
+
+        <form id="planForm" onsubmit="savePlan(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>کال <span class="required">*</span></label>
+              <input type="text" id="year" placeholder="۱۴۰۳" required />
+            </div>
+
+            <div class="form-group">
+              <label>میاشت <span class="required">*</span></label>
+              <select id="month" required>
+                <option value="">انتخاب کړئ</option>
+                <option value="وری">وری</option>
+                <option value="غويی">غويی</option>
+                <option value="غبرګولی">غبرګولی</option>
+                <option value="چنګاښ">چنګاښ</option>
+                <option value="زمري">زمري</option>
+                <option value="وږی">وږی</option>
+                <option value="تله">تله</option>
+                <option value="لړم">لړم</option>
+                <option value="لیندۍ">لیندۍ</option>
+                <option value="مرغومی">مرغومی</option>
+                <option value="سلواغه">سلواغه</option>
+                <option value="کب">کب</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>تاریخ</label>
+              <input type="text" id="date" placeholder="۱۴۰۳/۰۱/۱۵" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>ټولګی <span class="required">*</span></label>
+              <select id="class" required>
+                <option value="">انتخاب کړئ</option>
+                <option value="۱">لومړی</option>
+                <option value="۲">دوهم</option>
+                <option value="۳">دریم</option>
+                <option value="۴">څلورم</option>
+                <option value="۵">پنځم</option>
+                <option value="۶">شپږم</option>
+                <option value="۷">اووم</option>
+                <option value="۸">اتم</option>
+                <option value="۹">نهم</option>
+                <option value="۱۰">لسم</option>
+                <option value="۱۱">یوولسم</option>
+                <option value="۱۲">دوولسم</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>مضمون <span class="required">*</span></label>
+              <select id="subject" required>
+                <option value="">انتخاب کړئ</option>
+                <option value="ریاضی">ریاضی</option>
+                <option value="فزیک">فزیک</option>
+                <option value="کیمیا">کیمیا</option>
+                <option value="بیولوژی">بیولوژی</option>
+                <option value="پښتو">پښتو</option>
+                <option value="دری">دری</option>
+                <option value="انګلیسي">انګلیسي</option>
+                <option value="تاریخ">تاریخ</option>
+                <option value="جغرافیه">جغرافیه</option>
+                <option value="اسلامیات">اسلامیات</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>استاد <span class="required">*</span></label>
+              <select id="teacher" required>
+                <option value="">انتخاب کړئ</option>
+                <option value="احمد کریم">احمد کریم</option>
+                <option value="محمد حسن">محمد حسن</option>
+                <option value="زهرا رحمانی">زهرا رحمانی</option>
+                <option value="فاطمه کریمی">فاطمه کریمی</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>مجموعي صفحې</label>
+              <input type="number" id="totalPages" value="۰" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label>تدریس شوي صفحې</label>
+              <input type="number" id="taughtPages" value="۰" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label>پاتې صفحې</label>
+              <input
+                type="number"
+                id="remainingPages"
+                value="۰"
+                min="0"
+                readonly
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>حالت</label>
+              <select id="status">
+                <option value="فعال">فعال</option>
+                <option value="تکمیل شوی">تکمیل شوی</option>
+                <option value="ځنډول شوی">ځنډول شوی</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>نوټ</label>
+              <input type="text" id="notes" placeholder="اختیاري یادداشت..." />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('planModal')"
+            >
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبت پلان</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د پرمختګ ثبتولو مودال -->
+    <div id="progressModal" class="modal">
+      <div class="modal-content" style="max-width: 400px">
+        <div class="modal-header">
+          <h2><i class="fas fa-chart-line"></i> د پرمختګ ثبتول</h2>
+          <button class="close-btn" onclick="closeModal('progressModal')">
+            &times;
+          </button>
+        </div>
+
+        <form id="progressForm" onsubmit="updateProgress(event)">
+          <div class="form-group">
+            <label>تدریس شوي صفحې</label>
+            <input type="number" id="progressTaughtPages" min="0" required />
+          </div>
+
+          <div class="form-group">
+            <label>پاتې صفحې</label>
+            <input type="number" id="progressRemainingPages" readonly />
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('progressModal')"
+            >
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبتول</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د تدریسی پلان بشپړ معلوماتو مودال -->
+    <div id="planDetailsModal" class="details-modal" style="display: none">
+      <!-- دلته به د پلان بشپړ معلومات ښکاره شي -->
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/lesson-plans.js"></script>
+  </body>
+</html>

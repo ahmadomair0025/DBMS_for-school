@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>کتابتون | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/library.css" />
+    <link rel="stylesheet" href="css/students.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li class="active">
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-book"></i>
+            <h1>د کتابتون مدیریت</h1>
+          </div>
+          <div class="header-buttons">
+            <button class="btn-primary" onclick="openAddBookModal()">
+              <i class="fas fa-plus"></i>
+              نوی کتاب
+            </button>
+            <button class="btn-secondary" onclick="openIssueModal()">
+              <i class="fas fa-book-open"></i>
+              توضیح کتاب
+            </button>
+          </div>
+        </div>
+
+        <!-- د احصایې کارتونه -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="stat-info">
+              <h3>ټول کتابونه</h3>
+              <p id="totalBooks">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+              <h3>موجود کتابونه</h3>
+              <p id="availableBooks">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fas fa-book-open"></i>
+            </div>
+            <div class="stat-info">
+              <h3>توضیح شوي</h3>
+              <p id="issuedBooks">۰</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-tabs">
+            <button
+              class="tab-btn active"
+              onclick="switchTab('books')"
+              id="booksTabBtn"
+            >
+              کتابونه
+            </button>
+            <button
+              class="tab-btn"
+              onclick="switchTab('issued')"
+              id="issuedTabBtn"
+            >
+              توضیح شوي
+            </button>
+          </div>
+
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د کتاب نوم، لیکوال یا د شاګرد نوم..."
+              onkeyup="searchLibrary()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <select id="statusFilter" onchange="filterLibrary()">
+              <option value="">ټول کتابونه</option>
+              <option value="موجود">موجود</option>
+              <option value="توضیح شوی">توضیح شوی</option>
+            </select>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i>
+              بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د کتابونو برخه -->
+        <div id="booksSection" class="tab-content active">
+          <div class="section-header">
+            <h2><i class="fas fa-books"></i> د کتابونو لیست</h2>
+            <button class="btn-secondary" onclick="printBooksReport()">
+              <i class="fas fa-print"></i>
+              چاپ لیست
+            </button>
+          </div>
+          <div class="books-grid" id="booksGrid">
+            <!-- دلته به د کتابونو کارډونه د JavaScript لخوا ډک شي -->
+          </div>
+        </div>
+
+        <!-- د توضیح شویو کتابونو برخه -->
+        <div id="issuedSection" class="tab-content" style="display: none">
+          <div class="section-header">
+            <h2><i class="fas fa-book-open"></i> د توضیح شویو کتابونو لیست</h2>
+            <button class="btn-secondary" onclick="printIssuedReport()">
+              <i class="fas fa-print"></i>
+              چاپ لیست
+            </button>
+          </div>
+          <div class="table-container">
+            <table id="issuedTable">
+              <thead>
+                <tr>
+                  <th>کتاب</th>
+                  <th>شاګرد</th>
+                  <th>پلار نوم</th>
+                  <th>اساس نمبر</th>
+                  <th>صنف</th>
+                  <th>د توضیح نیټه</th>
+                  <th>حالت</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="issuedTableBody">
+                <!-- دلته به د توضیح شویو کتابونو لیست ډک شي -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination" id="booksPagination">
+          <button class="page-btn" onclick="prevPage('books')">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="booksPageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage('books')">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د نوي کتاب د اضافه کولو مودال -->
+    <div id="bookModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-plus-circle"></i> ثبت نوی کتاب</h2>
+          <button class="close-btn" onclick="closeModal('bookModal')">
+            &times;
+          </button>
+        </div>
+
+        <form id="bookForm" onsubmit="saveBook(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>د کتاب نوم <span class="required">*</span></label>
+              <input type="text" id="bookName" required />
+            </div>
+
+            <div class="form-group">
+              <label>لیکوال <span class="required">*</span></label>
+              <input type="text" id="author" required />
+            </div>
+
+            <div class="form-group">
+              <label>خپرندوی</label>
+              <input type="text" id="publisher" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>ټول شمېر</label>
+              <input type="number" id="totalCopies" value="۱" min="1" />
+            </div>
+
+            <div class="form-group">
+              <label>ژبه</label>
+              <select id="language">
+                <option value="پښتو">پښتو</option>
+                <option value="دری">دری</option>
+                <option value="انګلیسي">انګلیسي</option>
+                <option value="عربي">عربي</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>د کتاب انځور</label>
+              <input type="file" id="bookCover" accept="image/*" />
+              <small
+                id="imageName"
+                style="display: none; margin-top: 5px; color: #4caf50"
+              ></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('bookModal')"
+            >
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبت کتاب</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د کتاب توضیح کولو مودال -->
+    <div id="issueModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-book-open"></i> کتاب توضیح کول</h2>
+          <button class="close-btn" onclick="closeModal('issueModal')">
+            &times;
+          </button>
+        </div>
+
+        <form id="issueForm" onsubmit="issueBook(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>کتاب <span class="required">*</span></label>
+              <select id="issueBookId" required>
+                <option value="">یو کتاب انتخاب کړئ</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>د شاګرد نوم <span class="required">*</span></label>
+              <input
+                type="text"
+                id="studentName"
+                placeholder="لکه: علی احمد"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>پلار نوم <span class="required">*</span></label>
+              <input
+                type="text"
+                id="fatherName"
+                placeholder="لکه: محمد"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>اساس نمبر <span class="required">*</span></label>
+              <input
+                type="text"
+                id="studentNumber"
+                placeholder="لکه: ۲۴۵۶"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label>صنف <span class="required">*</span></label>
+              <input
+                type="text"
+                id="studentClass"
+                placeholder="لکه: ۱۰"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>د توضیح نیټه</label>
+              <input
+                type="text"
+                id="issueDate"
+                placeholder="۱۴۰۳/۰۱/۱۰"
+                value="۱۴۰۳/۰۱/۱۰"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('issueModal')"
+            >
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">توضیح کول</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د کتاب بشپړ معلوماتو مودال -->
+    <div id="bookDetailsModal" class="details-modal" style="display: none">
+      <!-- دلته به د کتاب بشپړ معلومات ښکاره شي -->
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/library.js"></script>
+  </body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>کارمندان | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/employees.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li class="active">
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-user-tie"></i>
+            <h1>د کارمندانو مدیریت</h1>
+          </div>
+          <button class="btn-primary" onclick="openAddEmployeeModal()">
+            <i class="fas fa-plus"></i>
+            نوی کارمند
+          </button>
+        </div>
+
+        <!-- د احصایې کارتونه - نن فیصدي او حاضری لرې شول -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3>ټول کارمندان</h3>
+              <p id="totalEmployees">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green-light">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="stat-info">
+              <h3>اداري</h3>
+              <p id="adminCount">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green-medium">
+              <i class="fas fa-broom"></i>
+            </div>
+            <div class="stat-info">
+              <h3>خدمتي</h3>
+              <p id="serviceCount">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green-dark">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="stat-info">
+              <h3>امنیتي</h3>
+              <p id="securityCount">۰</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د نوم، پلار نوم یا دندې له مخې لټون..."
+              onkeyup="searchEmployees()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <div class="filter-group">
+              <label>دنده:</label>
+              <input
+                type="text"
+                id="jobFilter"
+                list="jobsList"
+                placeholder="ټولې دندې"
+                onchange="filterEmployees()"
+              />
+              <datalist id="jobsList">
+                <option value="مدیر">مدیر</option>
+                <option value="مرستیال">مرستیال</option>
+                <option value="منشي">منشي</option>
+                <option value="محاسب">محاسب</option>
+                <option value="خدمتګار">خدمتګار</option>
+                <option value="سایکلون">سایکلون</option>
+                <option value="باغبان">باغبان</option>
+                <option value="چوکیدار">چوکیدار</option>
+              </datalist>
+            </div>
+
+            <div class="filter-group">
+              <label>څانګه:</label>
+              <input
+                type="text"
+                id="departmentFilter"
+                list="departmentsList"
+                placeholder="ټولې څانګې"
+                onchange="filterEmployees()"
+              />
+              <datalist id="departmentsList">
+                <option value="اداري">اداري</option>
+                <option value="خدمتي">خدمتي</option>
+                <option value="امنیتي">امنیتي</option>
+                <option value="مالي">مالي</option>
+              </datalist>
+            </div>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i> بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د کارمندانو جدول -->
+        <div class="table-container">
+          <table id="employeesTable">
+            <thead>
+              <tr>
+                <th>تصویر</th>
+                <th>نوم</th>
+                <th>پلار نوم</th>
+                <th>نیکه نوم</th>
+                <th>تذکره نمبر</th>
+                <th>دنده</th>
+                <th>څانګه</th>
+                <th>تلیفون</th>
+                <th>پته</th>
+                <th>حالت</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="employeesTableBody">
+              <!-- دلته به د کارمندانو لیست ډک شي -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د نوي کارمند د اضافه کولو مودال -->
+    <div id="employeeModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-user-plus"></i> ثبت نوی کارمند</h2>
+          <button class="close-btn" onclick="closeModal('employeeModal')">
+            &times;
+          </button>
+        </div>
+
+        <form id="employeeForm" onsubmit="saveEmployee(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>نوم <span class="required">*</span></label>
+              <input type="text" id="firstName" required />
+            </div>
+
+            <div class="form-group">
+              <label>پلار نوم <span class="required">*</span></label>
+              <input type="text" id="fatherName" required />
+            </div>
+
+            <div class="form-group">
+              <label>نیکه نوم</label>
+              <input type="text" id="grandFatherName" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>تذکره نمبر <span class="required">*</span></label>
+              <input type="text" id="tazkiraNo" required />
+            </div>
+
+            <div class="form-group">
+              <label>دنده <span class="required">*</span></label>
+              <input type="text" id="job" list="jobTitlesList" required />
+              <datalist id="jobTitlesList">
+                <option value="مدیر">مدیر</option>
+                <option value="مرستیال">مرستیال</option>
+                <option value="منشي">منشي</option>
+                <option value="محاسب">محاسب</option>
+                <option value="خدمتګار">خدمتګار</option>
+                <option value="سایکلون">سایکلون</option>
+                <option value="باغبان">باغبان</option>
+                <option value="چوکیدار">چوکیدار</option>
+                <option value="ډرایور">ډرایور</option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label>څانګه</label>
+              <input type="text" id="department" list="departmentsSelectList" />
+              <datalist id="departmentsSelectList">
+                <option value="اداري">اداري</option>
+                <option value="خدمتي">خدمتي</option>
+                <option value="امنیتي">امنیتي</option>
+                <option value="مالي">مالي</option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>تلیفون</label>
+              <input type="text" id="phone" placeholder="۰۷۸۶۱۲۳۴۵۶" />
+            </div>
+
+            <div class="form-group">
+              <label>حالت</label>
+              <select id="status">
+                <option value="فعال">فعال</option>
+                <option value="غیر فعال">غیر فعال</option>
+                <option value="رخصت">رخصت</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>د شروع نیټه</label>
+              <input type="text" id="startDate" placeholder="۱۴۰۳/۰۱/۰۱" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>پته</label>
+              <input
+                type="text"
+                id="address"
+                placeholder="ولایت، ولسوالی، کلی"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>عکس</label>
+              <input type="file" id="photo" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>یادداشت</label>
+              <textarea id="notes" rows="2" placeholder="اختیاري..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-cancel"
+              onclick="closeModal('employeeModal')"
+            >
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبت کارمند</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د کارمند بشپړ معلوماتو مودال -->
+    <div id="employeeDetailsModal" class="details-modal" style="display: none">
+      <!-- دلته به د کارمند بشپړ معلومات ښکاره شي -->
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/employees.js"></script>
+  </body>
+</html>

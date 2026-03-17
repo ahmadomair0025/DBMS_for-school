@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-88" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شاګردان | د ښوونځي مدیریت سیسټم</title>
+    <!-- فونټ اوسم (Font Awesome) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- بهرنی CSS -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/students.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار (Top Bar) -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار (Sidebar) - د نیویګیشن لپاره -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html">
+              <i class="fas fa-home"></i>
+              <span>ډیشبورډ</span>
+            </a>
+          </li>
+          <li class="active">
+            <a href="students.html">
+              <i class="fas fa-user-graduate"></i>
+              <span>شاګردان</span>
+            </a>
+          </li>
+          <li>
+            <a href="teachers.html">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <span>استادان</span>
+            </a>
+          </li>
+          <li>
+            <a href="classes.html">
+              <i class="fas fa-users"></i>
+              <span>صنفونه</span>
+            </a>
+          </li>
+          <li>
+            <a href="subjects.html">
+              <i class="fas fa-flask"></i>
+              <span>مضامین</span>
+            </a>
+          </li>
+          <li>
+            <a href="library.html">
+              <i class="fas fa-book"></i>
+              <span>کتابتون</span>
+            </a>
+          </li>
+          <li>
+            <a href="lesson-plans.html">
+              <i class="fas fa-chalkboard"></i>
+              <span>تدریسی پلان</span>
+            </a>
+          </li>
+          <li>
+            <a href="results.html">
+              <i class="fas fa-chart-line"></i>
+              <span>نتایج</span>
+            </a>
+          </li>
+          <li>
+            <a href="attendance.html">
+              <i class="fas fa-calendar-check"></i>
+              <span>حاضری</span>
+            </a>
+          </li>
+          <li>
+            <a href="employees.html">
+              <i class="fas fa-user-tie"></i>
+              <span>کارمندان</span>
+            </a>
+          </li>
+          <li>
+            <a href="backup.html">
+              <i class="fas fa-database"></i>
+              <span>بک اپ</span>
+            </a>
+          </li>
+          <li>
+            <a href="settings.html">
+              <i class="fas fa-cog"></i>
+              <span>سیټینګ</span>
+            </a>
+          </li>
+          <li class="logout">
+            <a href="index.html">
+              <i class="fas fa-sign-out-alt"></i>
+              <span>وتل</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- د صنفونو چټک لینکونه -->
+        <div class="sidebar-classes">
+          <h3>صنفونه</h3>
+          <div class="class-links">
+            <a href="#" onclick="filterByClass('۱')" class="class-link">۱</a>
+            <a href="#" onclick="filterByClass('۲')" class="class-link">۲</a>
+            <a href="#" onclick="filterByClass('۳')" class="class-link">۳</a>
+            <a href="#" onclick="filterByClass('۴')" class="class-link">۴</a>
+            <a href="#" onclick="filterByClass('۵')" class="class-link">۵</a>
+            <a href="#" onclick="filterByClass('۶')" class="class-link">۶</a>
+            <a href="#" onclick="filterByClass('۷')" class="class-link">۷</a>
+            <a href="#" onclick="filterByClass('۸')" class="class-link">۸</a>
+            <a href="#" onclick="filterByClass('۹')" class="class-link">۹</a>
+            <a href="#" onclick="filterByClass('۱۰')" class="class-link">۱۰</a>
+            <a href="#" onclick="filterByClass('۱۱')" class="class-link">۱۱</a>
+            <a href="#" onclick="filterByClass('۱۲')" class="class-link">۱۲</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- اصلي محتوا (Main Content) -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-user-graduate"></i>
+            <h1>د شاګردانو مدیریت</h1>
+          </div>
+          <button class="btn-primary" onclick="openAddStudentModal()">
+            <i class="fas fa-plus"></i>
+            نوی شاګرد
+          </button>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د نوم، پلار نوم یا اساس نمبر له مخې لټون..."
+              onkeyup="searchStudents()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <select id="classFilter" onchange="filterStudents()">
+              <option value="">ټول صنفونه (۱-۱۲)</option>
+              <option value="۱">صنف ۱</option>
+              <option value="۲">صنف ۲</option>
+              <option value="۳">صنف ۳</option>
+              <option value="۴">صنف ۴</option>
+              <option value="۵">صنف ۵</option>
+              <option value="۶">صنف ۶</option>
+              <option value="۷">صنف ۷</option>
+              <option value="۸">صنف ۸</option>
+              <option value="۹">صنف ۹</option>
+              <option value="۱۰">صنف ۱۰</option>
+              <option value="۱۱">صنف ۱۱</option>
+              <option value="۱۲">صنف ۱۲</option>
+            </select>
+
+            <select id="yearFilter" onchange="filterStudents()">
+              <option value="">ټول کاله</option>
+              <option value="۱۴۰۳">۱۴۰۳</option>
+              <option value="۱۴۰۲">۱۴۰۲</option>
+              <option value="۱۴۰۱">۱۴۰۱</option>
+              <option value="۱۴۰۰">۱۴۰۰</option>
+            </select>
+
+            <button class="btn-secondary" onclick="printReport()">
+              <i class="fas fa-print"></i>
+              چاپ راپور
+            </button>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i>
+              بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د شاګردانو احصایې -->
+        <div class="students-stats">
+          <div class="stat-item">
+            <span class="stat-label">ټول شاګردان</span>
+            <span class="stat-value" id="totalStudents">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">شاګردان (۱-۶)</span>
+            <span class="stat-value" id="primaryStudents">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">شاګردان (۷-۹)</span>
+            <span class="stat-value" id="middleStudents">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">شاګردان (۱۰-۱۲)</span>
+            <span class="stat-value" id="highStudents">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">نن داخل شوي</span>
+            <span class="stat-value" id="todayAdded">۰</span>
+          </div>
+        </div>
+
+        <!-- د شاګردانو جدول -->
+        <div class="table-container">
+          <table id="studentsTable">
+            <thead>
+              <tr>
+                <th>نوم</th>
+                <th>پلار نوم</th>
+                <th>نیکه نوم</th>
+                <th>اساس نمبر</th>
+                <th>صنف</th>
+                <th>کال</th>
+                <th>ملیت</th>
+                <th>عمر</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <!-- دلته به د شاګردانو لیست د JavaScript لخوا ډک شي -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- د مخونو شمېر (Pagination) -->
+        <div class="pagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د نوي شاګرد د اضافه کولو مودال -->
+    <div id="studentModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-user-plus"></i> ثبت نوی شاګرد</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+
+        <form id="studentForm" onsubmit="saveStudent(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>نوم <span class="required">*</span></label>
+              <input type="text" id="firstName" required />
+            </div>
+
+            <div class="form-group">
+              <label>پلار نوم <span class="required">*</span></label>
+              <input type="text" id="fatherName" required />
+            </div>
+
+            <div class="form-group">
+              <label>نیکه نوم</label>
+              <input type="text" id="grandFatherName" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>اساس نمبر <span class="required">*</span></label>
+              <input type="text" id="studentId" required />
+            </div>
+
+            <div class="form-group">
+              <label>شمولیت کال</label>
+              <input
+                type="text"
+                id="enrollYear"
+                placeholder="۱۴۰۳"
+                maxlength="4"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>ملیت</label>
+              <input type="text" id="nationality" value="افغان" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>تذکیره نمبر</label>
+              <input type="text" id="tazkiraNo" />
+            </div>
+
+            <div class="form-group">
+              <label>مورنی ژبه</label>
+              <input type="text" id="motherTongue" value="پښتو" />
+            </div>
+
+            <div class="form-group">
+              <label>عمر</label>
+              <input type="number" id="age" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>پلار دنده</label>
+              <input type="text" id="fatherJob" />
+            </div>
+
+            <div class="form-group">
+              <label>صنف <span class="required">*</span></label>
+              <select id="class" required>
+                <option value="">انتخاب کړئ</option>
+                <option value="۱">۱</option>
+                <option value="۲">۲</option>
+                <option value="۳">۳</option>
+                <option value="۴">۴</option>
+                <option value="۵">۵</option>
+                <option value="۶">۶</option>
+                <option value="۷">۷</option>
+                <option value="۸">۸</option>
+                <option value="۹">۹</option>
+                <option value="۱۰">۱۰</option>
+                <option value="۱۱">۱۱</option>
+                <option value="۱۲">۱۲</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>صنف ګروف</label>
+              <input type="text" id="classGroup" placeholder="A, B, C ..." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>اصلی ولایت</label>
+              <input type="text" id="province" />
+            </div>
+
+            <div class="form-group">
+              <label>اصلی ولسوالی</label>
+              <input type="text" id="district" />
+            </div>
+
+            <div class="form-group">
+              <label>اصلی کلی</label>
+              <input type="text" id="village" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>فعلی ولایت</label>
+              <input type="text" id="currentProvince" />
+            </div>
+
+            <div class="form-group">
+              <label>فعلی ولسوالی</label>
+              <input type="text" id="currentDistrict" />
+            </div>
+
+            <div class="form-group">
+              <label>فعلی کلی</label>
+              <input type="text" id="currentVillage" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>عکس</label>
+              <input type="file" id="photo" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal()">
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبت شاګرد</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- بهرنی JavaScript -->
+    <script src="js/script.js"></script>
+    <script src="js/students.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

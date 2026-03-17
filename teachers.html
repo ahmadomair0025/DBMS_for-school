@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>استادان | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/teachers.css" />
+    <link rel="stylesheet" href="css/students.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li class="active">
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+
+        <!-- د مضامینو چټک لینکونه -->
+        <div class="sidebar-subjects">
+          <h3>مضامین</h3>
+          <div class="subject-links">
+            <a href="#" onclick="filterBySubject('ریاضی')" class="subject-link"
+              >ریاضی</a
+            >
+            <a href="#" onclick="filterBySubject('فزیک')" class="subject-link"
+              >فزیک</a
+            >
+            <a href="#" onclick="filterBySubject('کیمیا')" class="subject-link"
+              >کیمیا</a
+            >
+            <a
+              href="#"
+              onclick="filterBySubject('بیولوژی')"
+              class="subject-link"
+              >بیولوژی</a
+            >
+            <a href="#" onclick="filterBySubject('تاریخ')" class="subject-link"
+              >تاریخ</a
+            >
+            <a
+              href="#"
+              onclick="filterBySubject('جغرافیه')"
+              class="subject-link"
+              >جغرافیه</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h1>د استادانو مدیریت</h1>
+          </div>
+          <button class="btn-primary" onclick="openAddTeacherModal()">
+            <i class="fas fa-plus"></i>
+            نوی استاد
+          </button>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د نوم، تخلص یا موبایل نمبر له مخې لټون..."
+              onkeyup="searchTeachers()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <select id="subjectFilter" onchange="filterTeachers()">
+              <option value="">ټول مضامین</option>
+              <option value="ریاضی">ریاضی</option>
+              <option value="فزیک">فزیک</option>
+              <option value="کیمیا">کیمیا</option>
+              <option value="بیولوژی">بیولوژی</option>
+              <option value="تاریخ">تاریخ</option>
+              <option value="جغرافیه">جغرافیه</option>
+              <option value="پښتو">پښتو</option>
+              <option value="دری">دری</option>
+              <option value="انګلیسي">انګلیسي</option>
+            </select>
+
+            <select id="degreeFilter" onchange="filterTeachers()">
+              <option value="">ټولې درجې</option>
+              <option value="لیسانس">لیسانس</option>
+              <option value="ماستري">ماستري</option>
+              <option value="دوکتورا">دوکتورا</option>
+            </select>
+
+            <button class="btn-secondary" onclick="printReport()">
+              <i class="fas fa-print"></i>
+              چاپ راپور
+            </button>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i>
+              بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د استادانو احصایې -->
+        <div class="teachers-stats">
+          <div class="stat-item">
+            <span class="stat-label">ټول استادان</span>
+            <span class="stat-value" id="totalTeachers">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">لیسانس</span>
+            <span class="stat-value" id="bachelorCount">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">ماستري</span>
+            <span class="stat-value" id="masterCount">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">دوکتورا</span>
+            <span class="stat-value" id="phdCount">۰</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">نن حاضر</span>
+            <span class="stat-value" id="todayPresent">۰</span>
+          </div>
+        </div>
+
+        <!-- د استادانو جدول -->
+        <div class="table-container">
+          <table id="teachersTable">
+            <thead>
+              <tr>
+                <th>تصویر</th>
+                <th>نوم</th>
+                <th>تخلص</th>
+                <th>پلار نوم</th>
+                <th>تذکره نمبر</th>
+                <th>درجه</th>
+                <th>آدرس</th>
+                <th>موبایل</th>
+                <th>مضمون</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="teachersTableBody">
+              <!-- دلته به د استادانو لیست د JavaScript لخوا ډک شي -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د نوي استاد د اضافه کولو مودال -->
+    <div id="teacherModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-user-plus"></i> ثبت نوی استاد</h2>
+          <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+
+        <form id="teacherForm" onsubmit="saveTeacher(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>نوم <span class="required">*</span></label>
+              <input type="text" id="firstName" required />
+            </div>
+
+            <div class="form-group">
+              <label>تخلص <span class="required">*</span></label>
+              <input type="text" id="lastName" required />
+            </div>
+
+            <div class="form-group">
+              <label>پلار نوم <span class="required">*</span></label>
+              <input type="text" id="fatherName" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>تذکره نمبر <span class="required">*</span></label>
+              <input type="text" id="tazkiraNo" required />
+            </div>
+
+            <div class="form-group">
+              <label>درجه</label>
+              <select id="degree">
+                <option value="لیسانس">لیسانس</option>
+                <option value="ماستري">ماستري</option>
+                <option value="دوکتورا">دوکتورا</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>موبایل نمبر</label>
+              <input type="text" id="phone" placeholder="۰۷۸۶۱۲۳۴۵۶" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>آدرس</label>
+              <input
+                type="text"
+                id="address"
+                placeholder="ولایت، ولسوالی، کلی"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>مضمون</label>
+              <select id="subject">
+                <option value="ریاضی">ریاضی</option>
+                <option value="فزیک">فزیک</option>
+                <option value="کیمیا">کیمیا</option>
+                <option value="بیولوژی">بیولوژی</option>
+                <option value="تاریخ">تاریخ</option>
+                <option value="جغرافیه">جغرافیه</option>
+                <option value="پښتو">پښتو</option>
+                <option value="دری">دری</option>
+                <option value="انګلیسي">انګلیسي</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>عکس</label>
+              <input type="file" id="photo" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal()">
+              لغوه کول
+            </button>
+            <button type="submit" class="btn-save">ثبت استاد</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- د استاد بشپړ معلوماتو مودال -->
+    <div id="teacherDetailsModal" class="details-modal" style="display: none">
+      <!-- دلته به د استاد بشپړ معلومات ښکاره شي -->
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/teachers.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

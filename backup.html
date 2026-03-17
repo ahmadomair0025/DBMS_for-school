@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>بک اپ | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/backup.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li class="active">
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-database"></i>
+            <h1>د ټول سیستم بک اپ</h1>
+          </div>
+          <button class="btn-primary" onclick="createFullBackup()">
+            <i class="fas fa-plus-circle"></i>
+            نوی بشپړ بک اپ
+          </button>
+        </div>
+
+        <!-- د احصایې کارتونه -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <i class="fas fa-database"></i>
+            </div>
+            <div class="stat-info">
+              <h3>ټول بک اپونه</h3>
+              <p id="totalBackups">۸</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fas fa-hdd"></i>
+            </div>
+            <div class="stat-info">
+              <h3>کارول شوی ځای</h3>
+              <p id="usedSpace">۴.۲ GB</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+              <h3>وروستی بک اپ</h3>
+              <p id="lastBackup">۱۴۰۳/۱۲/۰۸</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-info">
+              <h3>اتومات بک اپ</h3>
+              <p id="autoBackup">هره اونۍ</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- د بک اپ تنظیمات -->
+        <div class="backup-list-section">
+          <h2 class="section-title">
+            <i class="fas fa-cog"></i> د بک اپ تنظیمات
+          </h2>
+
+          <div class="settings-grid">
+            <div class="form-group">
+              <label>اتومات بک اپ</label>
+              <select id="autoBackupToggle">
+                <option value="daily">هره ورځ</option>
+                <option value="weekly" selected>هره اونۍ</option>
+                <option value="monthly">هره میاشت</option>
+                <option value="off">بند</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>ساتل شوي بک اپونه</label>
+              <input
+                type="number"
+                id="keepBackups"
+                value="۱۰"
+                min="1"
+                max="۳۰"
+              />
+            </div>
+
+            <div class="form-group">
+              <label>د بک اپ وخت</label>
+              <input type="time" id="backupTime" value="۲۳:۰۰" />
+            </div>
+
+            <div class="form-group">
+              <label>د بک اپ ځای</label>
+              <select id="backupLocation">
+                <option value="local" selected>محلي ډیسک</option>
+                <option value="external">بهرنی ډیسک</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 15px;
+              display: flex;
+              gap: 10px;
+              justify-content: flex-end;
+            "
+          >
+            <button class="btn-secondary" onclick="saveSettings()">
+              <i class="fas fa-save"></i> خوندي کول
+            </button>
+          </div>
+        </div>
+
+        <!-- د بشپړ سیستم بک اپ تشریح -->
+        <div class="backup-list-section">
+          <h2 class="section-title">
+            <i class="fas fa-info-circle"></i> د بشپړ سیستم بک اپ
+          </h2>
+          <p style="margin-bottom: 15px; line-height: 1.6">
+            د ټول سیستم بک اپ به لاندې برخې خوندي کړي:
+          </p>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+              gap: 15px;
+            "
+          >
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-user-graduate"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>شاګردان</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۴۵۶ شاګردان
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-chalkboard-teacher"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>استادان</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۲۴ استادان
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-users"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>صنفونه</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۱۸ صنفونه
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-flask"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>مضامین</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۲۴ مضامین
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-book"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>کتابتون</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۱،۲۴۷ کتابونه
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-chart-line"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>نتایج</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۱۵۶ نمرې
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-calendar-check"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>حاضری</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۱۲ میاشتې
+              </p>
+            </div>
+            <div
+              style="
+                background: #f5f5f5;
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+              "
+            >
+              <i
+                class="fas fa-user-tie"
+                style="
+                  font-size: 2em;
+                  color: #4caf50;
+                  margin-bottom: 8px;
+                  display: block;
+                "
+              ></i>
+              <strong>کارمندان</strong>
+              <p style="font-size: 0.9em; color: #666; margin-top: 5px">
+                ۸ کارمندان
+              </p>
+            </div>
+          </div>
+          <div
+            style="
+              margin-top: 20px;
+              background: #e8f5e9;
+              padding: 15px;
+              border-radius: 8px;
+              border-right: 4px solid #4caf50;
+            "
+          >
+            <i
+              class="fas fa-info-circle"
+              style="color: #4caf50; margin-left: 8px"
+            ></i>
+            <strong>ټوله اندازه:</strong> تقریبا ۵۲۰ MB - د بک اپ وخت: ۳-۵ دقیقې
+          </div>
+        </div>
+
+        <!-- د بک اپ لیست -->
+        <div class="backup-list-section">
+          <div class="section-header">
+            <h2 class="section-title">
+              <i class="fas fa-list"></i> د بک اپ لیست
+            </h2>
+            <div class="header-actions">
+              <button class="btn-secondary" onclick="refreshList()">
+                <i class="fas fa-sync-alt"></i> تازه کول
+              </button>
+              <button class="btn-secondary" onclick="downloadAll()">
+                <i class="fas fa-download"></i> ټول ډاونلوډ
+              </button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table id="backupTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>د بک اپ نوم</th>
+                  <th>نیټه</th>
+                  <th>وخت</th>
+                  <th>اندازه</th>
+                  <th>شامل برخې</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="backupTableBody">
+                <!-- دلته به د بک اپ لیست د JavaScript لخوا ډک شي -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۱ - ۴ له ۸</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د بشپړ بک اپ جوړولو مودال -->
+    <div id="createBackupModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2><i class="fas fa-database"></i> د ټول سیستم بک اپ</h2>
+          <button class="close-btn" onclick="closeModal('createBackupModal')">
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div style="text-align: center; margin-bottom: 20px">
+            <i
+              class="fas fa-database"
+              style="font-size: 3em; color: #4caf50"
+            ></i>
+            <h3 style="margin: 10px 0">بشپړ سیستم بک اپ</h3>
+            <p style="color: #666">ټول معلومات به خوندي شي</p>
+          </div>
+
+          <div
+            style="
+              background: #f5f5f5;
+              padding: 15px;
+              border-radius: 8px;
+              margin-bottom: 20px;
+            "
+          >
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              شاګردانو معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              استادانو معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              صنفونو معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              مضامینو معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              کتابتون معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              نتایجو معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د حاضری
+              معلومات
+            </p>
+            <p>
+              <i class="fas fa-check-circle" style="color: #4caf50"></i> د
+              کارمندانو معلومات
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>د بک اپ نوم</label>
+            <input
+              type="text"
+              id="backupName"
+              value="full_system_backup_۱۴۰۳۱۲۰۹"
+              readonly
+            />
+          </div>
+
+          <div class="form-group">
+            <label>د بک اپ ځای</label>
+            <select id="backupLocation">
+              <option value="local">محلي ډیسک</option>
+              <option value="external">بهرنی ډیسک</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>یادداشت (اختیاري)</label>
+            <textarea
+              id="backupNotes"
+              rows="2"
+              placeholder="د بک اپ په اړه یادداشت..."
+            ></textarea>
+          </div>
+
+          <div
+            class="progress-bar-container"
+            style="display: none"
+            id="progressContainer"
+          >
+            <div class="progress-info">
+              <span>بک اپ جوړیږي...</span>
+              <span id="progressPercent">۰٪</span>
+            </div>
+            <div class="progress-bar">
+              <div
+                class="progress-fill"
+                id="progressFill"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button
+              class="btn-cancel"
+              onclick="closeModal('createBackupModal')"
+            >
+              لغوه کول
+            </button>
+            <button class="btn-save" onclick="startFullBackup()">پیلول</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/backup.js"></script>
+  </body>
+</html>

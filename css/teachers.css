@@ -1,0 +1,190 @@
+/* ===== د استادانو پاڼې سټایلونه ===== */
+
+/* د پاڼې سرلیک */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 20px 25px;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 176, 155, 0.3);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-title i {
+  font-size: 2.2em;
+  color: white;
+}
+
+.page-title h1 {
+  font-size: 1.8em;
+  color: white;
+  margin: 0;
+}
+
+/* د سایډ بار مضامین */
+.sidebar-subjects {
+  padding: 20px 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 10px;
+}
+
+.sidebar-subjects h3 {
+  color: white;
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.subject-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.subject-link {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ddd;
+  text-decoration: none;
+  padding: 8px 5px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+}
+
+.subject-link:hover {
+  background: #00b09b;
+  color: white;
+}
+
+/* د احصایې کارتونه */
+.teachers-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.teachers-stats .stat-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid transparent;
+}
+
+.teachers-stats .stat-item:nth-child(1) {
+  border-bottom-color: #00b09b;
+}
+.teachers-stats .stat-item:nth-child(2) {
+  border-bottom-color: #4facfe;
+}
+.teachers-stats .stat-item:nth-child(3) {
+  border-bottom-color: #a55eea;
+}
+.teachers-stats .stat-item:nth-child(4) {
+  border-bottom-color: #f093fb;
+}
+.teachers-stats .stat-item:nth-child(5) {
+  border-bottom-color: #f55;
+}
+
+.teachers-stats .stat-item .stat-value {
+  font-size: 2.2em;
+  font-weight: bold;
+}
+
+.teachers-stats .stat-item:nth-child(1) .stat-value {
+  color: #00b09b;
+}
+.teachers-stats .stat-item:nth-child(2) .stat-value {
+  color: #4facfe;
+}
+.teachers-stats .stat-item:nth-child(3) .stat-value {
+  color: #a55eea;
+}
+.teachers-stats .stat-item:nth-child(4) .stat-value {
+  color: #f093fb;
+}
+.teachers-stats .stat-item:nth-child(5) .stat-value {
+  color: #f55;
+}
+
+/* د استادانو جدول */
+.teacher-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #00b09b;
+}
+
+/* د درجې بیج */
+.degree-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: white;
+}
+
+.degree-bachelor {
+  background: #4facfe;
+}
+.degree-master {
+  background: #a55eea;
+}
+.degree-phd {
+  background: #f093fb;
+}
+
+/* د مضامینو بیج */
+.subject-badge {
+  background: #00b09b;
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.85em;
+}
+
+/* ===== میډیا کویري ===== */
+@media screen and (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .page-title {
+    justify-content: center;
+  }
+
+  .teachers-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-links {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .subject-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .teacher-thumb {
+    width: 30px;
+    height: 30px;
+  }
+}

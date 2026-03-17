@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"
+    />
+    <title>حاضری | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/attendance.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li class="active">
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li>
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <!-- د پاڼې سرلیک -->
+        <div class="page-header">
+          <div class="page-title">
+            <i class="fas fa-calendar-check"></i>
+            <h1>د حاضری مدیریت</h1>
+          </div>
+          <div class="header-buttons">
+            <button class="btn-primary" onclick="openAttendanceModal()">
+              <i class="fas fa-pen"></i>
+              حاضری اخیستل
+            </button>
+            <button class="btn-secondary" onclick="printReport()">
+              <i class="fas fa-print"></i>
+              چاپ راپور
+            </button>
+          </div>
+        </div>
+
+        <!-- د احصایې کارتونه -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="stat-info">
+              <h3>نن نیټه</h3>
+              <p id="todayDate">۱۴۰۳/۱۲/۱۵</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="stat-info">
+              <h3>ټول شاګردان</h3>
+              <p id="totalStudents">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="stat-info">
+              <h3>ټول استادان</h3>
+              <p id="totalTeachers">۰</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="stat-info">
+              <h3>ټول کارمندان</h3>
+              <p id="totalEmployees">۰</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- د ټب تڼیې -->
+        <div class="attendance-tabs">
+          <button
+            class="tab-btn active"
+            onclick="switchTab('students')"
+            id="studentsTabBtn"
+          >
+            <i class="fas fa-user-graduate"></i> شاګردان
+          </button>
+          <button
+            class="tab-btn"
+            onclick="switchTab('teachers')"
+            id="teachersTabBtn"
+          >
+            <i class="fas fa-chalkboard-teacher"></i> استادان
+          </button>
+          <button
+            class="tab-btn"
+            onclick="switchTab('employees')"
+            id="employeesTabBtn"
+          >
+            <i class="fas fa-user-tie"></i> کارمندان
+          </button>
+        </div>
+
+        <!-- د لټون او فلتر برخه -->
+        <div class="search-section">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="د نوم یا اساس نمبر له مخې لټون..."
+              onkeyup="searchAttendance()"
+            />
+          </div>
+
+          <div class="filter-box">
+            <div class="filter-group">
+              <label>کال:</label>
+              <select id="yearFilter" onchange="filterAttendance()">
+                <option value="۱۴۰۳">۱۴۰۳</option>
+                <option value="۱۴۰۲">۱۴۰۲</option>
+                <option value="۱۴۰۱">۱۴۰۱</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>میاشت:</label>
+              <select id="monthFilter" onchange="filterAttendance()">
+                <option value="وری">وری</option>
+                <option value="غويی">غويی</option>
+                <option value="غبرګولی">غبرګولی</option>
+                <option value="چنګاښ">چنګاښ</option>
+                <option value="زمري">زمري</option>
+                <option value="وږی">وږی</option>
+                <option value="تله">تله</option>
+                <option value="لړم">لړم</option>
+                <option value="لیندۍ">لیندۍ</option>
+                <option value="مرغومی">مرغومی</option>
+                <option value="سلواغه">سلواغه</option>
+                <option value="کب">کب</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label>صنف:</label>
+              <input
+                type="text"
+                id="classFilter"
+                list="classesList"
+                placeholder="ټول صنفونه"
+                onchange="filterAttendance()"
+              />
+              <datalist id="classesList">
+                <option value="۱">۱</option>
+                <option value="۲">۲</option>
+                <option value="۳">۳</option>
+                <option value="۴">۴</option>
+                <option value="۵">۵</option>
+                <option value="۶">۶</option>
+                <option value="۷">۷</option>
+                <option value="۸">۸</option>
+                <option value="۹">۹</option>
+                <option value="۱۰">۱۰</option>
+                <option value="۱۱">۱۱</option>
+                <option value="۱۲">۱۲</option>
+              </datalist>
+            </div>
+
+            <div class="filter-group">
+              <label>ګروپ:</label>
+              <input
+                type="text"
+                id="groupFilter"
+                list="groupsList"
+                placeholder="ټول ګروپونه"
+                onchange="filterAttendance()"
+              />
+              <datalist id="groupsList">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </datalist>
+            </div>
+
+            <button class="btn-reset" onclick="resetFilters()">
+              <i class="fas fa-undo"></i> بیا تنظیم
+            </button>
+          </div>
+        </div>
+
+        <!-- د شاګردانو د حاضری جدول -->
+        <div id="studentsSection" class="tab-content active">
+          <div class="section-header">
+            <h2>د شاګردانو حاضری</h2>
+            <button
+              class="btn-secondary"
+              onclick="printSectionReport('students')"
+            >
+              <i class="fas fa-print"></i> چاپ
+            </button>
+          </div>
+          <div class="table-container">
+            <table id="studentsAttendanceTable">
+              <thead>
+                <tr>
+                  <th>نوم</th>
+                  <th>پلار نوم</th>
+                  <th>اساس نمبر</th>
+                  <th>صنف</th>
+                  <th>ګروپ</th>
+                  <th>کال</th>
+                  <th>میاشت</th>
+                  <th>حاضر</th>
+                  <th>غیر حاضر</th>
+                  <th>فیصدي</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsAttendanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- د استادانو د حاضری جدول -->
+        <div id="teachersSection" class="tab-content" style="display: none">
+          <div class="section-header">
+            <h2>د استادانو حاضری</h2>
+            <button
+              class="btn-secondary"
+              onclick="printSectionReport('teachers')"
+            >
+              <i class="fas fa-print"></i> چاپ
+            </button>
+          </div>
+          <div class="table-container">
+            <table id="teachersAttendanceTable">
+              <thead>
+                <tr>
+                  <th>نوم</th>
+                  <th>تخلص</th>
+                  <th>پلار نوم</th>
+                  <th>موبایل</th>
+                  <th>کال</th>
+                  <th>میاشت</th>
+                  <th>حاضر</th>
+                  <th>غیر حاضر</th>
+                  <th>فیصدي</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="teachersAttendanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- د کارمندانو د حاضری جدول -->
+        <div id="employeesSection" class="tab-content" style="display: none">
+          <div class="section-header">
+            <h2>د کارمندانو حاضری</h2>
+            <button
+              class="btn-secondary"
+              onclick="printSectionReport('employees')"
+            >
+              <i class="fas fa-print"></i> چاپ
+            </button>
+          </div>
+          <div class="table-container">
+            <table id="employeesAttendanceTable">
+              <thead>
+                <tr>
+                  <th>نوم</th>
+                  <th>پلار نوم</th>
+                  <th>دنده</th>
+                  <th>موبایل</th>
+                  <th>کال</th>
+                  <th>میاشت</th>
+                  <th>حاضر</th>
+                  <th>غیر حاضر</th>
+                  <th>فیصدي</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="employeesAttendanceBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- د مخونو شمېر -->
+        <div class="pagination">
+          <button class="page-btn" onclick="prevPage()">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <span class="page-info" id="pageInfo">۰ - ۰ له ۰</span>
+          <button class="page-btn" onclick="nextPage()">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- د حاضری اخیستلو مودال -->
+    <div id="attendanceModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>د حاضری ثبتول</h2>
+          <button class="close-btn" onclick="closeModal('attendanceModal')">
+            &times;
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label>ډول:</label>
+              <select id="attendanceType" onchange="loadAttendanceList()">
+                <option value="students">شاګردان</option>
+                <option value="teachers">استادان</option>
+                <option value="employees">کارمندان</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>کال:</label>
+              <select id="modalYear">
+                <option value="۱۴۰۳">۱۴۰۳</option>
+                <option value="۱۴۰۲">۱۴۰۲</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>میاشت:</label>
+              <select id="modalMonth">
+                <option value="وری">وری</option>
+                <option value="غويی">غويی</option>
+                <option value="غبرګولی">غبرګولی</option>
+                <option value="چنګاښ">چنګاښ</option>
+                <option value="زمري">زمري</option>
+                <option value="وږی">وږی</option>
+                <option value="تله">تله</option>
+                <option value="لړم">لړم</option>
+                <option value="لیندۍ">لیندۍ</option>
+                <option value="مرغومی">مرغومی</option>
+                <option value="سلواغه">سلواغه</option>
+                <option value="کب">کب</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>صنف:</label>
+              <input
+                type="text"
+                id="modalClassFilter"
+                list="modalClassesList"
+                placeholder="ټول صنفونه"
+                onchange="loadAttendanceList()"
+              />
+              <datalist id="modalClassesList">
+                <option value="۱">۱</option>
+                <option value="۲">۲</option>
+                <option value="۳">۳</option>
+                <option value="۴">۴</option>
+                <option value="۵">۵</option>
+                <option value="۶">۶</option>
+                <option value="۷">۷</option>
+                <option value="۸">۸</option>
+                <option value="۹">۹</option>
+                <option value="۱۰">۱۰</option>
+                <option value="۱۱">۱۱</option>
+                <option value="۱۲">۱۲</option>
+              </datalist>
+            </div>
+
+            <div class="form-group">
+              <label>ګروپ:</label>
+              <input
+                type="text"
+                id="modalGroupFilter"
+                list="modalGroupsList"
+                placeholder="ټول ګروپونه"
+                onchange="loadAttendanceList()"
+              />
+              <datalist id="modalGroupsList">
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+                <option value="D">D</option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="attendance-list" id="attendanceList"></div>
+
+          <div class="form-actions">
+            <button class="btn-cancel" onclick="closeModal('attendanceModal')">
+              لغوه کول
+            </button>
+            <button class="btn-save" onclick="saveAttendance()">
+              ثبت حاضری
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/attendance.js"></script>
+  </body>
+</html>

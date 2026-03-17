@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سیټینګ | د ښوونځي مدیریت سیسټم</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <style>
+      .settings-card {
+        background: white;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      .card-title {
+        font-size: 1.3em;
+        color: #333;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #4caf50;
+        text-align: center;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-weight: 500;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1em;
+      }
+
+      .form-group input:focus {
+        border-color: #4caf50;
+        outline: none;
+      }
+
+      .btn-save {
+        width: 100%;
+        background: #4caf50;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1.1em;
+        font-weight: 500;
+        margin-top: 10px;
+      }
+
+      .btn-save:hover {
+        background: #45a049;
+      }
+
+      .success-message {
+        background: #d4edda;
+        color: #155724;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        border-right: 4px solid #4caf50;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="dashboard.html"><i class="fas fa-home"></i>ډیشبورډ</a>
+          </li>
+          <li>
+            <a href="students.html"
+              ><i class="fas fa-user-graduate"></i>شاګردان</a
+            >
+          </li>
+          <li>
+            <a href="teachers.html"
+              ><i class="fas fa-chalkboard-teacher"></i>استادان</a
+            >
+          </li>
+          <li>
+            <a href="classes.html"><i class="fas fa-users"></i>صنفونه</a>
+          </li>
+          <li>
+            <a href="subjects.html"><i class="fas fa-flask"></i>مضامین</a>
+          </li>
+          <li>
+            <a href="library.html"><i class="fas fa-book"></i>کتابتون</a>
+          </li>
+          <li>
+            <a href="lesson-plans.html"
+              ><i class="fas fa-chalkboard"></i>تدریسی پلان</a
+            >
+          </li>
+          <li>
+            <a href="results.html"><i class="fas fa-chart-line"></i>نتایج</a>
+          </li>
+          <li>
+            <a href="attendance.html"
+              ><i class="fas fa-calendar-check"></i>حاضری</a
+            >
+          </li>
+          <li>
+            <a href="employees.html"><i class="fas fa-user-tie"></i>کارمندان</a>
+          </li>
+          <li>
+            <a href="backup.html"><i class="fas fa-database"></i>بک اپ</a>
+          </li>
+          <li class="active">
+            <a href="settings.html"><i class="fas fa-cog"></i>سیټینګ</a>
+          </li>
+          <li class="logout">
+            <a href="index.html"><i class="fas fa-sign-out-alt"></i>وتل</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- د سایډ بار اوورلی -->
+      <div
+        class="sidebar-overlay"
+        id="sidebarOverlay"
+        onclick="closeSidebar()"
+      ></div>
+
+      <!-- اصلي محتوا -->
+      <div class="main-content">
+        <div class="settings-card">
+          <h2 class="card-title">
+            <i class="fas fa-key"></i> د یوزر نوم او پاسورډ تغیر
+          </h2>
+
+          <div id="message" style="display: none" class="success-message"></div>
+
+          <div class="form-group">
+            <label>اوسنی یوزر نوم</label>
+            <input
+              type="text"
+              id="currentUsername"
+              value="admin"
+              readonly
+              style="background: #f5f5f5"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>نوی یوزر نوم</label>
+            <input
+              type="text"
+              id="newUsername"
+              placeholder="نوی یوزر نوم ولیکئ"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>نوی پاسورډ</label>
+            <input
+              type="password"
+              id="newPassword"
+              placeholder="نوی پاسورډ ولیکئ"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>د پاسورډ تایید</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="پاسورډ بیا ولیکئ"
+            />
+          </div>
+
+          <button class="btn-save" onclick="saveChanges()">
+            <i class="fas fa-save"></i> خوندي کول
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+      function saveChanges() {
+        const newUsername = document.getElementById("newUsername").value.trim();
+        const newPassword = document.getElementById("newPassword").value;
+        const confirmPassword =
+          document.getElementById("confirmPassword").value;
+
+        // که هیڅ بدلون نه وي شوی
+        if (!newUsername && !newPassword) {
+          showMessage("هیڅ بدلون نه دی شوی");
+          return;
+        }
+
+        // د پاسورډ تایید
+        if (newPassword) {
+          if (newPassword !== confirmPassword) {
+            alert("پاسورډ او د هغه تایید سره سمون نه لري!");
+            return;
+          }
+          if (newPassword.length < 6) {
+            alert("پاسورډ باید لږترلږه ۶ توري وي!");
+            return;
+          }
+        }
+
+        // بریالی پیغام
+        let message = "تنظیمات په بریالیتوب سره خوندي شول!";
+        if (newUsername && newPassword) {
+          message = "یوزر نوم او پاسورډ په بریالیتوب سره بدل شول!";
+        } else if (newUsername) {
+          message = "یوزر نوم په بریالیتوب سره بدل شو!";
+        } else if (newPassword) {
+          message = "پاسورډ په بریالیتوب سره بدل شو!";
+        }
+
+        showMessage(message);
+
+        // فورم پاکول
+        document.getElementById("newUsername").value = "";
+        document.getElementById("newPassword").value = "";
+        document.getElementById("confirmPassword").value = "";
+      }
+
+      function showMessage(text) {
+        const msgDiv = document.getElementById("message");
+        msgDiv.innerHTML = `<i class="fas fa-check-circle"></i> ${text}`;
+        msgDiv.style.display = "block";
+
+        setTimeout(() => {
+          msgDiv.style.display = "none";
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

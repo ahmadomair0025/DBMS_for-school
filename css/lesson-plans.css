@@ -1,0 +1,346 @@
+/* ===== د تدریسی پلان پاڼې سټایلونه ===== */
+
+/* د پاڼې سرلیک */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 20px 25px;
+  background: linear-gradient(135deg, #ff9f43, #f368e0);
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(255, 159, 67, 0.3);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.page-title i {
+  font-size: 2.2em;
+  color: white;
+}
+
+.page-title h1 {
+  font-size: 1.8em;
+  color: white;
+  margin: 0;
+}
+
+/* د احصایې کارتونه */
+.plans-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.plans-stats .stat-item {
+  background: white;
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid transparent;
+}
+
+.plans-stats .stat-item:nth-child(1) {
+  border-bottom-color: #ff9f43;
+}
+.plans-stats .stat-item:nth-child(2) {
+  border-bottom-color: #4facfe;
+}
+.plans-stats .stat-item:nth-child(3) {
+  border-bottom-color: #00b09b;
+}
+.plans-stats .stat-item:nth-child(4) {
+  border-bottom-color: #a55eea;
+}
+.plans-stats .stat-item:nth-child(5) {
+  border-bottom-color: #f55;
+}
+
+.plans-stats .stat-item .stat-value {
+  font-size: 2.2em;
+  font-weight: bold;
+}
+
+.plans-stats .stat-item:nth-child(1) .stat-value {
+  color: #ff9f43;
+}
+.plans-stats .stat-item:nth-child(2) .stat-value {
+  color: #4facfe;
+}
+.plans-stats .stat-item:nth-child(3) .stat-value {
+  color: #00b09b;
+}
+.plans-stats .stat-item:nth-child(4) .stat-value {
+  color: #a55eea;
+}
+.plans-stats .stat-item:nth-child(5) .stat-value {
+  color: #f55;
+}
+
+/* د تدریسی پلانونو گرډ */
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+/* د پلان کارډ */
+.plan-card {
+  background: white;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.plan-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(255, 159, 67, 0.2);
+}
+
+/* د کارډ سرلیک */
+.plan-header {
+  background: linear-gradient(135deg, #43dbff75, #68a8f3);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.plan-title {
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.plan-status {
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-size: 0.85em;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* د کارډ محتوا */
+.plan-body {
+  padding: 20px;
+}
+
+.plan-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.plan-info i {
+  color: #4372ff;
+  width: 20px;
+}
+
+.plan-info span {
+  color: #333;
+}
+
+/* د پرمختګ بار */
+.progress-section {
+  margin: 15px 0;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgb(85 124 155 / 93%), #175651);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+/* د صفحو شمېر */
+.pages-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+  padding: 15px 10px;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.page-stat {
+  text-align: center;
+}
+
+.page-stat .value {
+  display: block;
+  font-size: 1.3em;
+  font-weight: bold;
+  color: #4369ff;
+}
+
+.page-stat .label {
+  font-size: 0.8em;
+  color: #666;
+}
+
+/* د کارډ فوټر */
+.plan-footer {
+  padding: 15px 20px;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  gap: 10px;
+  background: #f8f9fa;
+}
+
+.plan-action-btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.view-plan-btn {
+  background: #4facfe;
+  color: white;
+}
+
+.edit-plan-btn {
+  background: #ff9f43;
+  color: white;
+}
+
+.delete-plan-btn {
+  background: #f55;
+  color: white;
+}
+
+.progress-plan-btn {
+  background: #00b09b;
+  color: white;
+}
+
+.plan-action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* د حالت بیج */
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: white;
+}
+
+.status-active {
+  background: #4facfe;
+}
+
+.status-completed {
+  background: #00b09b;
+}
+
+.status-paused {
+  background: #f55;
+}
+
+/* د خالي گرډ */
+.empty-grid {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px !important;
+  color: #999;
+  font-size: 1.1em;
+}
+
+.empty-grid i {
+  font-size: 3em;
+  display: block;
+  margin-bottom: 15px;
+  color: #ddd;
+}
+
+/* ===== میډیا کویري ===== */
+@media screen and (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .page-title {
+    justify-content: center;
+  }
+
+  .plans-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-box {
+    flex-direction: column;
+  }
+
+  .filter-box select,
+  .filter-box button {
+    width: 100%;
+  }
+
+  .plan-footer {
+    flex-direction: column;
+  }
+
+  .plan-action-btn {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .plan-header {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .pages-stats {
+    grid-template-columns: 1fr;
+  }
+}

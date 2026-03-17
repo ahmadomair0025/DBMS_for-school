@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ډیشبورډ | د ښوونځي مدیریت سیسټم</title>
+    <!-- فونټ اوسم (Font Awesome) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- بهرنی CSS -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <!-- پورتنۍ بار (Top Bar) -->
+      <div class="top-bar">
+        <div class="menu-toggle" onclick="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </div>
+
+        <div class="admin-info">
+          <span>ښه راغلاست، ادمین</span>
+          <div class="admin-avatar">
+            <i class="fas fa-user-shield"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- سایډ بار (Sidebar) - د نیویګیشن لپاره -->
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <i class="fas fa-school"></i>
+          <span>ښوونځی</span>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li class="active">
+            <a href="dashboard.html">
+              <i class="fas fa-home"></i>
+              <span>ډیشبورډ</span>
+            </a>
+          </li>
+          <li>
+            <a href="students.html">
+              <i class="fas fa-user-graduate"></i>
+              <span>شاګردان</span>
+            </a>
+          </li>
+          <li>
+            <a href="teachers.html">
+              <i class="fas fa-chalkboard-teacher"></i>
+              <span>استادان</span>
+            </a>
+          </li>
+          <li>
+            <a href="classes.html">
+              <i class="fas fa-users"></i>
+              <span>صنفونه</span>
+            </a>
+          </li>
+          <li>
+            <a href="subjects.html">
+              <i class="fas fa-flask"></i>
+              <span>مضامین</span>
+            </a>
+          </li>
+          <li>
+            <a href="library.html">
+              <i class="fas fa-book"></i>
+              <span>کتابتون</span>
+            </a>
+          </li>
+          <li>
+            <a href="lesson-plans.html">
+              <i class="fas fa-chalkboard"></i>
+              <span>تدریسی پلان</span>
+            </a>
+          </li>
+          <li>
+            <a href="results.html">
+              <i class="fas fa-chart-line"></i>
+              <span>نتایج</span>
+            </a>
+          </li>
+          <li>
+            <a href="attendance.html">
+              <i class="fas fa-calendar-check"></i>
+              <span>حاضری</span>
+            </a>
+          </li>
+          <li>
+            <a href="employees.html">
+              <i class="fas fa-user-tie"></i>
+              <span>کارمندان</span>
+            </a>
+          </li>
+          <li>
+            <a href="backup.html">
+              <i class="fas fa-database"></i>
+              <span>بک اپ</span>
+            </a>
+          </li>
+          <li>
+            <a href="settings.html">
+              <i class="fas fa-cog"></i>
+              <span>سیټینګ</span>
+            </a>
+          </li>
+          <li class="logout">
+            <a href="index.html">
+              <i class="fas fa-sign-out-alt"></i>
+              <span>وتل</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- اصلي محتوا (Main Content) -->
+      <div class="main-content">
+        <!-- د ښه راغلاست برخه -->
+        <div class="welcome-card">
+          <h1>ښه راغلاست! ادمین صاحب</h1>
+          <p>نن: ۱۴۰۳/۱۲/۱ - دوشنبه</p>
+        </div>
+
+        <!-- د احصایې کارتونه -->
+        <div class="stats-grid">
+          <!-- شاګردان -->
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="stat-info">
+              <h3>شاګردان</h3>
+              <p>۴۵۶</p>
+            </div>
+          </div>
+
+          <!-- استادان -->
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div class="stat-info">
+              <h3>استادان</h3>
+              <p>۲۴</p>
+            </div>
+          </div>
+
+          <!-- صنفونه -->
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3>صنفونه</h3>
+              <p>۱۸</p>
+            </div>
+          </div>
+
+          <!-- کارمندان -->
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <div class="stat-info">
+              <h3>کارمندان</h3>
+              <p>۱۲</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- چټک لینکونه -->
+        <h2 class="section-title">چټک لینکونه</h2>
+        <div class="quick-links">
+          <a href="students.html" class="quick-link">
+            <i class="fas fa-user-plus"></i>
+            <span>نوی شاګرد</span>
+          </a>
+          <a href="teachers.html" class="quick-link">
+            <i class="fas fa-user-plus"></i>
+            <span>نوی استاد</span>
+          </a>
+          <a href="library.html" class="quick-link">
+            <i class="fas fa-book-open"></i>
+            <span>کتاب توضیح</span>
+          </a>
+          <a href="results.html" class="quick-link">
+            <i class="fas fa-pen"></i>
+            <span>نمرې داخلول</span>
+          </a>
+          <a href="attendance.html" class="quick-link">
+            <i class="fas fa-calendar-plus"></i>
+            <span>حاضری</span>
+          </a>
+          <a href="backup.html" class="quick-link">
+            <i class="fas fa-download"></i>
+            <span>بک اپ</span>
+          </a>
+        </div>
+
+        <!-- وروستي فعالیتونه -->
+        <h2 class="section-title">وروستي فعالیتونه</h2>
+        <div class="activities">
+          <div class="activity-item">
+            <div class="activity-icon blue">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="activity-info">
+              <p><strong>علی احمد</strong> نوی شاګرد ثبت شو</p>
+              <small>۲ دقیقی وړاندې</small>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon green">
+              <i class="fas fa-book"></i>
+            </div>
+            <div class="activity-info">
+              <p><strong>ریاضی ۱۰</strong> کتاب توضیح شو</p>
+              <small>۱۵ دقیقی وړاندې</small>
+            </div>
+          </div>
+
+          <div class="activity-item">
+            <div class="activity-icon orange">
+              <i class="fas fa-pen"></i>
+            </div>
+            <div class="activity-info">
+              <p><strong>فزیک</strong> نمرې داخلې شوې</p>
+              <small>۱ ساعت وړاندې</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بهرنی JavaScript -->
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
